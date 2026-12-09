@@ -11,7 +11,7 @@ private:
     char* map;
     const Player* player;
 
-public:
+public: 
     Room(int r, int c, const Player& p);
 
     ~Room() {

@@ -33,7 +33,7 @@ public:
             default: return;
         }
 
-        // A blocked move ends before the pickup code runs.
+        // if the move is blocked then nothing will happen.
         if (!room.isOpen(r, c)) return;
 
         row = r;

@@ -3,7 +3,8 @@
 
 #include <string>
 
-class Item {
+class Item 
+{
 private:
     char id;
     std::string name;
@@ -11,16 +12,20 @@ private:
 public:
     explicit Item(char letter) : id(letter), name(getNameFromId(letter)) {}
 
-    char getId() const {
+    char getId() const 
+    {
         return id;
     }
 
-    const std::string& getName() const {
+    const std::string& getName() const 
+    {
         return name;
     }
 
-    static std::string getNameFromId(char id) {
-        switch (id) {
+    static std::string getNameFromId(char id) 
+    {
+        switch (id) 
+        {
             case 'k': return "key";
             case 'c': return "coin";
             case 'g': return "gem";
