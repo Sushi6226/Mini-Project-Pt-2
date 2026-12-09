@@ -2,34 +2,47 @@
 #define PLAYER_H
 
 #include "Room.h"
+#include "Inventory.h"
 
-class Player 
-{
+class Player {
 private:
     int row = 1, col = 1;
+    Inventory inventory;
 
 public:
-    int getRow() const { return row; }
-    int getCol() const { return col; }
+    int getRow() const {
+        return row;
+    }
 
-    void move(char key, const Room& room) 
-    {
+    int getCol() const {
+        return col;
+    }
+
+    void showInventory() const {
+        inventory.print();
+    }
+
+    void move(char key, Room& room) {
         int r = row, c = col;
 
-        switch (key) 
-        {
-            case 'w': r--; break;
-            case 's': r++; break;
-            case 'a': c--; break;
-            case 'd': c++; break;
+        switch (key) {
+            case 'w': --r; break;
+            case 's': ++r; break;
+            case 'a': --c; break;
+            case 'd': ++c; break;
             default: return;
         }
 
-        if (room.isOpen(r, c)) 
-            {
-                row = r;
-                col = c;
-            }
+        // A blocked move ends before the pickup code runs.
+        if (!room.isOpen(r, c)) return;
+
+        row = r;
+        col = c;
+
+        char id = room.takeItem(row, col);
+        if (id != 0) {
+            inventory.addItem(new Item(id));
+        }
     }
 };
 
