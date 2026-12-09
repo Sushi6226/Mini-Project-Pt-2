@@ -1,60 +1,30 @@
 #ifndef ROOM_H
 #define ROOM_H
 
-#include <iostream>
+#include "Item.h"
 
-class Room 
-{
+class Player;
+
+class Room {
 private:
     int rows, cols;
     char* map;
+    const Player* player;
 
 public:
-    Room(int r, int c) : rows(r), cols(c) 
-    {
-        map = new char[rows * cols];
+    Room(int r, int c, const Player& p);
 
-        for (int i = 0; i < rows; i++) 
-        {
-            for (int j = 0; j < cols; j++) 
-            {
-                bool edge = i == 0 || j == 0 ||
-                            i == rows - 1 || j == cols - 1;
-                bool wall = i % 2 == 0 && j % 3 == 0;
-
-                map[i * cols + j] = (edge || wall) ? '#' : ' ';
-            }
-        }
-    }
-
-    ~Room() 
-    {
+    ~Room() {
         delete[] map;
     }
 
     Room(const Room&) = delete;
     Room& operator=(const Room&) = delete;
 
-    bool isOpen(int r, int c) const 
-    {
-        return r >= 0 && r < rows && c >= 0 && c < cols &&
-               map[r * cols + c] != '#';
-    }
-
-    void draw(int playerRow, int playerCol) const 
-    {
-        for (int i = 0; i < rows; i++) 
-        {
-            for (int j = 0; j < cols; j++) 
-            {
-                if (i == playerRow && j == playerCol)
-                    std::cout << '@';
-                else
-                    std::cout << map[i * cols + j];
-            }
-            std::cout << '\n';
-        }
-    }
+    bool isOpen(int r, int c) const;
+    void placeItem(Item* item, int r, int c);
+    char takeItem(int r, int c);
+    void draw() const;
 };
 
 #endif
